@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитический учет</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>"Аналитический учет"</h1>
+            </div>
+            <p class="subtitle">Система аналитического учета</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('dashboard')">
+                Дашборд
+            </button>
+            <button class="nav-btn" onclick="showSection('projects')">
+                Проекты
+            </button>
+            <button class="nav-btn" onclick="showSection('departments')">
+                Отделы
+            </button>
+            <button class="nav-btn" onclick="showSection('employees')">
+                Сотрудники
+            </button>
+            <button class="nav-btn" onclick="showSection('analytics')">
+                Аналитика
+            </button>
+        </nav>
+
+        <main>
+            <!-- Дашборд -->
+            <section id="dashboard" class="section active">
+                <h2><i class="fas fa-tachometer-alt"></i> Общая статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-card income">
+                        <h3>Общий доход</h3>
+                        <p class="stat-value" id="total-income">0 ₽</p>
+                    </div>
+                    <div class="stat-card expense">
+                        <h3>Общие расходы</h3>
+                        <p class="stat-value" id="total-expenses">0 ₽</p>
+                    </div>
+                    <div class="stat-card profit">
+                        <h3>Прибыль</h3>
+                        <p class="stat-value" id="total-profit">0 ₽</p>
+                    </div>
+                    <div class="stat-card projects">
+                        <h3>Активные проекты</h3>
+                        <p class="stat-value" id="active-projects">0</p>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Финансы по месяцам</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Распределение бюджета по отделам</h3>
+                        <canvas id="departmentBudgetChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Статус проектов</h3>
+                    <div id="projects-table"></div>
+                </div>
+            </section>
+
+            <!-- Проекты -->
+            <section id="projects" class="section">
+                <h2><i class="fas fa-project-diagram"></i> Проекты</h2>
+                <div id="projects-list"></div>
+            </section>
+
+            <!-- Отделы -->
+            <section id="departments" class="section">
+                <h2><i class="fas fa-building"></i> Отделы</h2>
+                <div class="table-container">
+                    <table id="departments-table">
+                        <thead>
+                            <tr>
+                                <th>Отдел</th>
+                                <th>Бюджет</th>
+                                <th>Проекты</th>
+                                <th>Бюджет проектов</th>
+                                <th>Использовано</th>
+                            </tr>
+                        </thead>
+                        <tbody id="departments-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Сотрудники -->
+            <section id="employees" class="section">
+                <h2><i class="fas fa-users"></i> Сотрудники</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Всего сотрудников</h3>
+                        <p class="stat-value" id="total-employees">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Общий фонд зарплат</h3>
+                        <p class="stat-value" id="total-salary">0 ₽</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="employees-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Должность</th>
+                                <th>Отдел</th>
+                                <th>Зарплата</th>
+                                <th>Дата приема</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Аналитика -->
+            <section id="analytics" class="section">
+                <h2><i class="fas fa-chart-bar"></i> Аналитика</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>ROI по проектам</h3>
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Эффективность отделов</h3>
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <h3>Ключевые показатели</h3>
+                    <div id="analytics-table"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Система аналитического учета <span id="current-year"></span> г.</p>
+            <p class="last-update">Последнее обновление: <span id="last-update"></span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
