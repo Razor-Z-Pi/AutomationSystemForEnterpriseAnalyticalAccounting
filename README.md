@@ -1,0 +1,2 @@
+# AutomationSystemForEnterpriseAnalyticalAccounting
+Система автоматизации аналитического учета предприятия
